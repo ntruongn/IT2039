@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "accuracy": 0.95,
+    "precision": 1.0,
+    "recall": 0.8421052631578947,
+    "f1": 0.9142857142857143,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        41,
+        0
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "precision_recall_auc": 1.0,
+    "best_threshold": 0.2
+  },
+  "class_distribution": {
+    "train": {
+      "0": 164,
+      "1": 76
+    },
+    "test": {
+      "0": 41,
+      "1": 19
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "patient_id": "P236",
+  "input_features": {
+    "Age": 61,
+    "Sex": "Male",
+    "Lp(a)_mg_dL": 131.6,
+    "ApoB_mg_dL": 101.5,
+    "LDL_C_mg_dL": 70.0,
+    "Triglyceride_mg_dL": 88.4,
+    "Total_Cholesterol_mg_dL": 120.6,
+    "Non_HDL_mg_dL": 73.8,
+    "IMT_mm": 0.816,
+    "Baseline_Risk_Score": 0.34
+  },
+  "score2_assessment": {
+    "risk_score": 0.34,
+    "risk_category": "Low",
+    "recommendation": "Lifestyle modification. Consider statin if risk enhancers present."
+  },
+  "dl_model_prediction": {
+    "plaque_probability": 0.5291248559951782,
+    "prediction": "Plaque",
+    "confidence": 0.5291248559951782
+  },
+  "discordance": {
+    "is_discordant": true,
+    "actual_plaque": 1,
+    "echogenicity": "Intermediate"
+  },
+  "clinical_recommendation": "Risk reclassification needed"
+}

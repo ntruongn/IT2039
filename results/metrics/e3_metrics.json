@@ -1,0 +1,49 @@
+{
+  "metrics": {
+    "accuracy": 0.9166666666666666,
+    "precision": 0.8888888888888888,
+    "recall": 0.8421052631578947,
+    "f1": 0.8648648648648649,
+    "roc_auc": 0.9525032092426188,
+    "confusion_matrix": [
+      [
+        39,
+        2
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "precision_recall_auc": 0.9092104716984246,
+    "best_threshold": 0.49000000000000027,
+    "strategy": "S3_EarlyFusionPretrained",
+    "all_strategies": {
+      "S1_LateFusion": {
+        "roc_auc": 0.7349165596919126,
+        "f1": 0.59375,
+        "accuracy": 0.5666666666666667
+      },
+      "S2_AttentionFusion": {
+        "roc_auc": 0.82798459563543,
+        "f1": 0.6956521739130435,
+        "accuracy": 0.7666666666666667
+      },
+      "S3_EarlyFusionPretrained": {
+        "roc_auc": 0.9525032092426188,
+        "f1": 0.8648648648648649,
+        "accuracy": 0.9166666666666666
+      }
+    }
+  },
+  "class_distribution": {
+    "train": {
+      "0": 164,
+      "1": 76
+    },
+    "test": {
+      "0": 41,
+      "1": 19
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Experiment E1 — Clinical-only Diagnosis (Nguyễn Ngọc Trưởng)
+# Status: IMPLEMENTED and trained (results reflect real execution).
+
+experiment: E1
+task: diagnosis
+model:
+  name: ClinicalMLP
+  input_dim: 10
+  hidden_dims: [64, 32]
+  dropout: [0.3, 0.2]
+training:
+  seed: 42
+  n_epochs: 100
+  batch_size: 32
+  optimizer: Adam
+  lr: 0.001
+  weight_decay: 1.0e-4
+  loss: BCEWithLogitsLoss
+  class_imbalance_handling: pos_weight_log
+  early_stopping_patience: 15
+  scheduler: ReduceLROnPlateau
+data:
+  test_size: 0.2
+  val_split_of_train: 0.7
+  split_level: patient
+outputs:
+  scaler: results/saved_models/scaler.pkl
+  model_checkpoint: results/saved_models/clinical_mlp_e1.pt
+  metrics: results/metrics/final_metrics.json
+  figure: results/figures/training_results.png
+  predictions: results/predictions/e1_clinical_predictions.csv

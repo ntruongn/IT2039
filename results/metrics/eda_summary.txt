@@ -1,0 +1,36 @@
+CAROTID PLAQUE DETECTION - EDA SUMMARY
+==================================================
+
+
+[DATASET_SUMMARY]
+  total_patients: 300
+  plaque_positive: 95
+  plaque_negative: 205
+  class_imbalance_ratio: 31.67% vs 68.33%
+
+[DEMOGRAPHICS]
+  mean_age_overall: 54.39666666666667
+  mean_age_plaque_positive: 59.07368421052632
+  mean_age_plaque_negative: 52.229268292682924
+  sex_distribution: {'Male': 166, 'Female': 134}
+
+[CLINICAL]
+  mean_imt_overall: 0.6668533333333333
+  mean_imt_plaque_positive: 0.7143052631578947
+  mean_imt_plaque_negative: 0.6448634146341463
+
+[LIPIDS]
+  lpa_mean_plaque_positive: 34.92526315789473
+  lpa_mean_plaque_negative: 30.551707317073173
+  ldl_mean_plaque_positive: 131.39368421052635
+  ldl_mean_plaque_negative: 131.06682926829268
+
+[RISK_CATEGORIES]
+  Low: 293
+  Moderate: 7
+
+[DISCORDANT_LOW_RISK]
+  value: 91
+
+[DISCORDANT_HIGH_RISK]
+  value: 0

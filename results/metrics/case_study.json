@@ -1,0 +1,14 @@
+{
+  "patient_id": "P236",
+  "age": 61,
+  "sex": "Male",
+  "lpa": 131.6,
+  "ldl_c": 70.0,
+  "apob": 101.5,
+  "imt": 0.816,
+  "risk_category": "Low",
+  "risk_score": 0.34,
+  "plaque_present": 1,
+  "echogenicity": "Intermediate",
+  "images": "P236_IMT.png,P236_CCA_L1.png,P236_CCA_L2.png,P236_CCA_R1.png,P236_CCA_R2.png"
+}

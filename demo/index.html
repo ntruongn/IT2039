@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carotid Plaque AI — Multimodal Deep Learning Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🫀</div>
+            <div>
+                <h1>Carotid Plaque AI</h1>
+                <p>Multimodal Deep Learning</p>
+            </div>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Tổng quan</span>
+            </li>
+            <li class="nav-item" data-page="experiments">
+                <span class="nav-icon">🔬</span>
+                <span>Thí nghiệm</span>
+            </li>
+            <li class="nav-item" data-page="dataset">
+                <span class="nav-icon">🗄️</span>
+                <span>Dataset</span>
+            </li>
+            <li class="nav-item" data-page="architecture">
+                <span class="nav-icon">🧠</span>
+                <span>Kiến trúc Model</span>
+            </li>
+            <li class="nav-item" data-page="prediction">
+                <span class="nav-icon">🔍</span>
+                <span>Demo Dự đoán</span>
+            </li>
+            <li class="nav-item" data-page="team">
+                <span class="nav-icon">👥</span>
+                <span>Nhóm</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>IT2039 — ĐHQG-HCM / UIT, 2026</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page: Dashboard -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h2>Tổng quan Dự án</h2>
+                <p class="subtitle">Chẩn đoán và Phân tầng Nguy cơ Xơ vữa Động mạch Cảnh bằng AI</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏥</div>
+                    <div class="stat-info">
+                        <span class="stat-value">300</span>
+                        <span class="stat-label">Bệnh nhân</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🖼️</div>
+                    <div class="stat-info">
+                        <span class="stat-value">680</span>
+                        <span class="stat-label">Ảnh Siêu âm</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <span class="stat-value">13</span>
+                        <span class="stat-label">Đặc tính Lâm sàng</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚙️</div>
+                    <div class="stat-info">
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Thí nghiệm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🎯 Kết quả Chẩn đoán (Diagnosis)</h3>
+                    <div class="metrics-bar-chart" id="diagnosis-chart"></div>
+                </div>
+                <div class="card">
+                    <h3>⚡ Phân tầng Nguy cơ (Risk Stratification)</h3>
+                    <div class="metrics-bar-chart" id="risk-chart"></div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📈 ROC-AUC So sánh các Experiment</h3>
+                <div class="roc-comparison" id="roc-comparison"></div>
+            </div>
+
+            <div class="card full-width">
+                <h3>🔬 Multimodal Fusion Strategies (E3)</h3>
+                <div class="fusion-comparison" id="fusion-comparison"></div>
+            </div>
+        </section>
+
+        <!-- Page: Experiments -->
+        <section class="page" id="page-experiments">
+            <div class="page-header">
+                <h2>Kết quả Thí nghiệm</h2>
+                <p class="subtitle">5 thí nghiệm đánh giá khả năng chẩn đoán và phân tầng nguy cơ</p>
+            </div>
+
+            <div class="experiment-cards">
+                <div class="exp-card">
+                    <div class="exp-badge">E1</div>
+                    <h3>Clinical-only</h3>
+                    <p class="exp-desc">Chẩn đoán chỉ dùng dữ liệu lâm sàng (MLP)</p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric"><span class="exp-metric-label">ROC-AUC</span><span class="exp-metric-value">0.727</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">Accuracy</span><span class="exp-metric-value">0.750</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">F1</span><span class="exp-metric-value">0.595</span></div>
+                    </div>
+                    <div class="training-plot-container">
+                        <img src="results/figures/training_results_e1.png" alt="E1 Training" class="training-plot">
+                    </div>
+                </div>
+
+                <div class="exp-card highlight">
+                    <div class="exp-badge best">E2</div>
+                    <h3>Image-only ⭐</h3>
+                    <p class="exp-desc">Chẩn đoán chỉ dùng ảnh siêu âm (CNN)</p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric"><span class="exp-metric-label">ROC-AUC</span><span class="exp-metric-value best-val">1.000</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">Accuracy</span><span class="exp-metric-value">0.950</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">F1</span><span class="exp-metric-value">0.914</span></div>
+                    </div>
+                    <div class="training-plot-container">
+                        <img src="results/figures/training_results_e2.png" alt="E2 Training" class="training-plot">
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-badge">E3</div>
+                    <h3>Multimodal (Early Fusion)</h3>
+                    <p class="exp-desc">Kết hợp lâm sàng + ảnh (S3_EarlyFusionPretrained)</p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric"><span class="exp-metric-label">ROC-AUC</span><span class="exp-metric-value">0.953</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">Accuracy</span><span class="exp-metric-value">0.917</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">F1</span><span class="exp-metric-value">0.865</span></div>
+                    </div>
+                    <div class="training-plot-container">
+                        <img src="results/figures/training_results_e3.png" alt="E3 Training" class="training-plot">
+                    </div>
+                </div>
+
+                <div class="exp-card highlight">
+                    <div class="exp-badge best">E4</div>
+                    <h3>Image Risk Stratification ⭐</h3>
+                    <p class="exp-desc">Phân tầng nguy cơ từ ảnh (Echogenicity classification)</p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric"><span class="exp-metric-label">ROC-AUC</span><span class="exp-metric-value best-val">1.000</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">F1 Macro</span><span class="exp-metric-value">1.000</span></div>
+                    </div>
+                    <div class="training-plot-container">
+                        <img src="results/figures/training_results_e4.png" alt="E4 Training" class="training-plot">
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <div class="exp-badge">E5</div>
+                    <h3>Multimodal Risk</h3>
+                    <p class="exp-desc">Phân tầng nguy cơ đa modal (3 classes)</p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric"><span class="exp-metric-label">ROC-AUC</span><span class="exp-metric-value">0.673</span></div>
+                        <div class="exp-metric"><span class="exp-metric-label">F1 Macro</span><span class="exp-metric-value">0.421</span></div>
+                    </div>
+                    <div class="training-plot-container">
+                        <img src="results/figures/training_results_e5.png" alt="E5 Training" class="training-plot">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📊 So sánh Training Curves</h3>
+                <div class="training-comparison">
+                    <img src="results/figures/training_results_e3_comparison.png" alt="E3 Comparison" class="training-plot">
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Dataset -->
+        <section class="page" id="page-dataset">
+            <div class="page-header">
+                <h2>Dataset</h2>
+                <p class="subtitle">300 bệnh nhân, 680 ảnh siêu âm động mạch cảnh, 13 đặc tính lâm sàng</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📋 Dữ liệu Lâm sàng</h3>
+                    <div class="clinical-features">
+                        <div class="feature-item"><span>Tuổi (Age)</span><span class="feature-type">Số liên tục</span></div>
+                        <div class="feature-item"><span>Giới tính (Sex)</span><span class="feature-type">Phân loại</span></div>
+                        <div class="feature-item"><span>Lp(a) mg/dL</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>ApoB mg/dL</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>LDL-C mg/dL</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>Triglyceride mg/dL</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>Total Cholesterol</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>Non-HDL mg/dL</span><span class="feature-type">Lipid</span></div>
+                        <div class="feature-item"><span>IMT mm</span><span class="feature-type">Đo lường</span></div>
+                        <div class="feature-item"><span>Plaque Present</span><span class="feature-type">Nhãn (0/1)</span></div>
+                        <div class="feature-item"><span>Echogenicity</span><span class="feature-type">Low/Inter/High</span></div>
+                        <div class="feature-item"><span>Risk Score</span><span class="feature-type">Số liên tục</span></div>
+                        <div class="feature-item"><span>Risk Category</span><span class="feature-type">Low/Mod/High</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🖼️ Dữ liệu Hình ảnh</h3>
+                    <div class="image-info">
+                        <p><strong>680 ảnh siêu âm</strong> từ 300 bệnh nhân</p>
+                        <ul>
+                            <li><strong>IMT:</strong> Đánh giá độ dày lớp intima-media</li>
+                            <li><strong>CCA_L/R:</strong> Động mạch cảnh chung trái/phải</li>
+                            <li><strong>Plaque Images:</strong> Hình ảnh mảng xơ vữa</li>
+                        </ul>
+                    </div>
+                    <div class="sample-images" id="sample-images"></div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📊 EDA — Khám phá Dữ liệu</h3>
+                <div class="eda-container">
+                    <img src="results/figures/eda_comprehensive.png" alt="EDA" class="training-plot">
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📈 Phân bố Lớp (Train / Test)</h3>
+                <div class="class-dist" id="class-dist"></div>
+            </div>
+        </section>
+
+        <!-- Page: Architecture -->
+        <section class="page" id="page-architecture">
+            <div class="page-header">
+                <h2>Kiến trúc Model</h2>
+                <p class="subtitle">Các mô hình Deep Learning cho chẩn đoán và phân tầng nguy cơ</p>
+            </div>
+
+            <div class="card full-width">
+                <h3>🧠 Tổng quan Kiến trúc</h3>
+                <div class="arch-container">
+                    <img src="results/figures/figure_6_architecture_overview.png" alt="Architecture" class="arch-image">
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📐 Clinical MLP (E1)</h3>
+                    <div class="arch-detail">
+                        <pre>Input (13 features)
+  ↓
+BatchNorm1d
+  ↓
+Linear(13 → 128) + ReLU + Dropout(0.3)
+  ↓
+Linear(128 → 64) + ReLU + Dropout(0.2)
+  ↓
+Linear(64 → 1) + Sigmoid</pre>
+                        <p class="arch-note">Dùng chỉ dữ liệu lâm sàng để dự đoán Plaque (0/1)</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🖼️ Image CNN (E2)</h3>
+                    <div class="arch-detail">
+                        <pre>Input (1 × 224 × 224)
+  ↓
+Conv2d(1→32, 3×3) + BN + ReLU + MaxPool
+  ↓
+Conv2d(32→64, 3×3) + BN + ReLU + MaxPool
+  ↓
+Conv2d(64→128, 3×3) + BN + ReLU + MaxPool
+  ↓
+AdaptiveAvgPool(1×1)
+  ↓
+FC(128 → 64) + ReLU + Dropout
+  ↓
+FC(64 → 1) + Sigmoid</pre>
+                        <p class="arch-note">CNN xử lý ảnh xám, ROC-AUC = 1.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>🔗 Multimodal Fusion Strategies (E3)</h3>
+                <div class="fusion-strategies">
+                    <div class="fusion-card">
+                        <h4>S1: Late Fusion</h4>
+                        <p>Nối đầu ra softmax của từng modal → classifier cuối</p>
+                        <div class="fusion-result"><span>ROC-AUC: 0.735</span></div>
+                    </div>
+                    <div class="fusion-card">
+                        <h4>S2: Attention Fusion</h4>
+                        <p>Cơ chế attention để học trọng số từng modal</p>
+                        <div class="fusion-result"><span>ROC-AUC: 0.828</span></div>
+                    </div>
+                    <div class="fusion-card best-fusion">
+                        <h4>S3: Early Fusion + Pretrained ⭐</h4>
+                        <p>Pretrain CNN trên ảnh → freeze → nối embedding + clinical features → classifier</p>
+                        <div class="fusion-result best"><span>ROC-AUC: 0.953</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🎯 Image Risk CNN (E4)</h3>
+                    <div class="arch-detail">
+                        <pre>Input (1 × 224 × 224)
+  ↓
+Conv2d(1→32, 3×3) + BN + ReLU + MaxPool
+  ↓
+Conv2d(32→64, 3×3) + BN + ReLU + MaxPool
+  ↓
+Conv2d(64→128, 3×3) + BN + ReLU + MaxPool
+  ↓
+Conv2d(128→256, 3×3) + BN + ReLU + MaxPool
+  ↓
+AdaptiveAvgPool(1×1)
+  ↓
+FC(256 → 128) + ReLU + Dropout
+  ↓
+FC(128 → 3)  # Low / Intermediate / High</pre>
+                        <p class="arch-note">Phân loại echogenicity từ ảnh, F1 = 1.0</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🔗 Multimodal Risk (E5)</h3>
+                    <div class="arch-detail">
+                        <pre>CNN Branch (pretrained, frozen)
+  ↓ embedding (128-d)
+          ↘
+           Concat → FC(192 → 96) + ReLU + Dropout
+          ↗
+Clinical Branch (13 features)
+  ↓
+FC(96 → 3)  # Low / Intermediate / High</pre>
+                        <p class="arch-note">Kết hợp cả 2 modal cho phân tầng 3 lớp</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📊 ROC Curves — Chẩn đoán</h3>
+                <div class="arch-container">
+                    <img src="results/figures/figure_1_roc_curves_diagnosis.png" alt="ROC Curves" class="arch-image">
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📊 Confusion Matrices</h3>
+                <div class="arch-container">
+                    <img src="results/figures/figure_3_confusion_matrices.png" alt="Confusion Matrices" class="arch-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Prediction Demo -->
+        <section class="page" id="page-prediction">
+            <div class="page-header">
+                <h2>Demo Dự đoán</h2>
+                <p class="subtitle">Nhập thông tin lâm sàng để thử nghiệm mô hình E1 (Clinical-only)</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>📝 Nhập Thông tin Bệnh nhân</h3>
+                    <form id="prediction-form">
+                        <div class="form-group">
+                            <label>Tuổi (Age)</label>
+                            <input type="number" id="age" value="60" min="20" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Giới tính</label>
+                            <select id="sex">
+                                <option value="1">Nam (Male)</option>
+                                <option value="0">Nữ (Female)</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Lp(a) mg/dL</label>
+                                <input type="number" id="lpa" value="20" step="0.1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>ApoB mg/dL</label>
+                                <input type="number" id="apob" value="120" step="0.1" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>LDL-C mg/dL</label>
+                                <input type="number" id="ldl" value="130" step="0.1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Triglyceride mg/dL</label>
+                                <input type="number" id="trig" value="120" step="0.1" min="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Total Cholesterol</label>
+                                <input type="number" id="chol" value="180" step="0.1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Non-HDL mg/dL</label>
+                                <input type="number" id="nonhdl" value="130" step="0.1" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>IMT (mm)</label>
+                            <input type="number" id="imt" value="0.85" step="0.001" min="0" max="3">
+                        </div>
+                        <div class="form-group">
+                            <label>Baseline Risk Score</label>
+                            <input type="number" id="risk" value="0.3" step="0.01" min="0" max="1">
+                        </div>
+                        <button type="submit" class="btn-predict">🔍 Dự đoán</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Kết quả Dự đoán</h3>
+                    <div id="prediction-result" class="prediction-result">
+                        <div class="prediction-placeholder">
+                            <p>Nhập thông tin và nhấn <strong>"Dự đoán"</strong></p>
+                            <p class="small">Mô hình E1 (Clinical-only MLP)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>⚠️ Lưu ý</h3>
+                <p>Đây là demo minh họa — kết quả được tính toán bằng heuristic dựa trên ngưỡng lâm sàng. Để dự đoán thực tế, cần tải mô hình PyTorch (.pt) và chạy inference.</p>
+            </div>
+        </section>
+
+        <!-- Page: Team -->
+        <section class="page" id="page-team">
+            <div class="page-header">
+                <h2>Nhóm Nghiên cứu</h2>
+                <p class="subtitle">Môn Xử Lý Tín Hiệu Ảnh Y Khoa (IT2039) — ĐHQG-HCM / UIT, 2026</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">🧑‍💻</div>
+                    <h3>Nguyễn Ngọc Trưởng</h3>
+                    <p class="team-id">MSSV: 250101071</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Trần Khoa</h3>
+                    <p class="team-id">MSSV: 250104010</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍🔬</div>
+                    <h3>Phạm Khôi Nguyên</h3>
+                    <p class="team-id">MSSV: 250104017</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💻</div>
+                    <h3>Trần Thị Kim Sương</h3>
+                    <p class="team-id">MSSV: 250104052</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🔬</div>
+                    <h3>Lê Thị Thanh Vân</h3>
+                    <p class="team-id">MSSV: 250201100</p>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h3>📚 Tài nguyên</h3>
+                <div class="resources">
+                    <a href="#" class="resource-link">📄 <strong>Paper_Report.md</strong> — Báo cáo chi tiết dạng paper</a>
+                    <a href="#" class="resource-link">📑 <strong>Final_Report.md</strong> — Báo cáo tổng kết</a>
+                    <a href="#" class="resource-link">📐 <strong>latex_report/</strong> — Báo cáo LaTeX (UIT template)</a>
+                    <a href="#" class="resource-link">⚙️ <strong>configs/</strong> — YAML config cho từng experiment</a>
+                    <a href="#" class="resource-link">🧪 <strong>src/</strong> — Source code PyTorch</a>
+                    <a href="#" class="resource-link">📊 <strong>results/</strong> — Metrics, figures, saved models</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

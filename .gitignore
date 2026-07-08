@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environments
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large model checkpoints (optional: uncomment if too heavy)
+# results/saved_models/*.pt
+
+# LaTeX build artifacts (keep only source .tex)
+latex_report/*.aux
+latex_report/*.log
+latex_report/*.out
+latex_report/*.toc
+latex_report/*.lof
+latex_report/*.lot
+latex_report/*.bbl
+latex_report/*.blg
+latex_report/*.fdb_latexmk
+latex_report/*.fls
+latex_report/*.bcf
+latex_report/*.run.xml
+latex_report/*.pdf
+
+# Large result files (optional)
+# results/saved_models/
+# *.csv
